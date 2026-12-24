@@ -1,4 +1,4 @@
-name: Build and push vote image
+name: Build and push images
 
 on:
   push:
@@ -11,6 +11,9 @@ permissions:
 jobs:
   build-push:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [vote, result, worker]
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +25,6 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: ./vote
+          context: ./${{ matrix.service }}
           push: true
-          tags: ghcr.io/klarasameh1/vote:latest
+          tags: ghcr.io/klarasameh1/${{ matrix.service }}:latest
